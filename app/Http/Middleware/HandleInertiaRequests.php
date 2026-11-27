@@ -45,6 +45,12 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            // Lightweight list of every active page, used to build the sidebar tree.
+            'sidebarPages' => fn () => $request->user()
+                ? $request->user()->pages()->active()
+                    ->orderBy('position')
+                    ->get(['id', 'parent_id', 'title', 'icon', 'is_favorite'])
+                : [],
         ]);
     }
 }
